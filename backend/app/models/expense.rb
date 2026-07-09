@@ -1,3 +1,15 @@
 class Expense < ApplicationRecord
   belongs_to :category
+
+  validates :date, presence: true
+  # Expenses can only be recorded for today or the past
+  validate :date_cannot_be_in_the_future
+
+  private
+
+  def date_cannot_be_in_the_future
+    return unless date.present? && date > Date.today
+
+    errors.add(:date, "cannot be in the future")
+  end
 end
